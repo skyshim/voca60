@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>능률 VOCA 60일</title>
+<meta name="claude:search" content="능률 VOCA 어원편과 수능 필수 영단어를 DAY별로 외우는 학습 앱. 한글 뜻과 첫 글자를 보고 영어 철자를 입력하고, DAY 범위를 골라 랜덤 60문제 모의시험을 보고, 오답과 별표 단어를 복습한다. 파란색과 초록색 단어장 표지처럼 생긴 vocabulary spelling quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131416);--ink:light-dark(#17181b,#f0f0ee);--dim:light-dark(#5d6066,#a6a9af);--line:light-dark(#d9dadd,#34363b);--soft:light-dark(#f2f2f3,#1f2125);--red:light-dark(#d3202b,#ff6b70);
+--c:#2138c9;--tint:light-dark(#dfe4ff,#252c5c);--fill:light-dark(#a9b6ff,#3d4bb0);--link:light-dark(#2138c9,#a9b6ff);--on:#fff;--en:Literata,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-book=S]{--c:#0b5a48;--tint:light-dark(#d5ebe2,#17392f);--fill:light-dark(#8fcdb7,#23705a);--link:light-dark(#0b5a48,#8fd6bd)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:80px}
+h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.w{max-width:1120px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.b{background:var(--c);color:var(--on);border-radius:6px;padding:10px 18px;font-weight:650}
+.b.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+.dim{color:var(--dim)}.sm{font-size:14px}.en{font-family:var(--en);font-weight:500}
+.seg{display:inline-flex;background:var(--soft);border-radius:6px;padding:3px}.seg button{min-height:40px;padding:4px 14px;border-radius:4px;font-size:15px}.seg [aria-pressed=true]{background:var(--bg);font-weight:650;box-shadow:0 0 0 1px var(--line)}
+input[type=text],input[type=search],input[type=number],select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px;font-size:16px}
+h2{font-size:22px;line-height:1.25;font-weight:750;letter-spacing:-.01em}
+.sec{padding-block:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--c);color:#fff}.top .w{padding-top:14px}
+.top h1{font-size:18px;font-weight:700}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.books button{text-align:left;padding:10px 14px 12px;border-radius:8px 8px 0 0;background:#0003;color:#fff;font-size:clamp(17px,4.6vw,24px);font-weight:750;line-height:1.2}
+.books small{display:block;font-size:13px;font-weight:500;margin-top:2px}
+.books [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.books [aria-pressed=true] small{color:var(--dim)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .w{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;padding-inline:4px}
+nav a{display:grid;place-items:center;min-height:56px;color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;border-top:3px solid transparent;margin-top:-1px}
+nav a[aria-current=page]{color:var(--link);border-color:var(--link)}
+.focus .top,.focus nav{display:none}
+</style>
+<header class="top"><div class="w"><h1>능률 VOCA 60일</h1><div class="books" id="books">
+<button data-a="book" data-v="E" aria-pressed="true">어원편 고등<small>표제어+파생어 3,001개</small></button>
+<button data-a="book" data-v="S" aria-pressed="false">수능 필수<small>표제어 2,000개</small></button></div></div></header>
+<style>
+.go{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}
+.go button{text-align:left;padding:14px 16px;border-radius:8px;background:var(--tint);line-height:1.3}
+.go b{display:block;font-size:clamp(20px,5vw,30px);font-weight:780;letter-spacing:-.02em}
+.go button:first-child{background:var(--c);color:#fff}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px;margin-top:14px}
+.days button{position:relative;height:76px;padding:8px 10px;text-align:left;border-radius:6px;background:var(--soft);overflow:hidden;line-height:1.1;display:flex;flex-direction:column;justify-content:space-between}
+.days i{position:absolute;inset:auto 0 0;background:var(--fill)}.days b,.days span{position:relative}
+.days b{font-size:25px;font-weight:750;letter-spacing:-.03em}.days span{font-size:13px}
+.days .now{box-shadow:inset 0 0 0 2.5px var(--link)}
+.apx button{height:auto;min-height:64px}.apx{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.apx b{font-size:15px;letter-spacing:0;line-height:1.3}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:34px minmax(0,5fr) minmax(0,7fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;content-visibility:auto;contain-intrinsic-size:auto 62px}
+.list .n{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.list .en{font-size:20px;line-height:1.25}.list .p .en{font-size:18px;padding-left:12px}
+.list .ko{font-size:15px;line-height:1.45}.list .ic{display:flex}
+.ib{width:40px;display:grid;place-items:center;padding:0;color:var(--dim)}.ib svg{width:20px;height:20px}.ib[aria-pressed=true]{color:var(--red)}.ib[aria-pressed=true] path{fill:currentColor}
+.tag{font-size:13px;color:var(--dim);font-family:"Pretendard Variable",sans-serif;font-weight:500;white-space:nowrap}
+.hide{background:var(--red);color:transparent!important;border-radius:3px;cursor:pointer;user-select:none;justify-self:start;padding-inline:6px}.hide *{color:transparent!important}.mask{cursor:pointer}.mask .hide{padding-inline:2px;margin-left:2px}.mask.open .hide{background:none;color:inherit!important;padding:0;margin:0}
+@media(max-width:560px){.list li{grid-template-columns:28px minmax(0,1fr) auto}.list .ko{grid-column:2/4}.list .ic{grid-row:1;grid-column:3}.go{grid-template-columns:1fr 1fr}.go button:first-child{grid-column:1/3}.days{grid-template-columns:repeat(5,1fr)}.days button{padding:7px 8px}.apx{grid-template-columns:1fr}}
+.quiz{min-height:100dvh;display:flex;flex-direction:column}
+.bar{height:6px;background:var(--soft)}.bar i{display:block;height:100%;background:var(--c);transition:width .2s}
+.q{flex:1;max-width:720px;width:100%;margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:flex-start;padding-top:min(9vh,80px)}
+.q .mean{font-size:clamp(23px,5.6vw,34px);line-height:1.4;font-weight:700;letter-spacing:-.015em}
+.hint{font:700 clamp(28px,7vw,40px)/1.3 var(--en);color:var(--link);margin:22px 0 10px;letter-spacing:.02em}
+.ans{display:flex;gap:8px}.ans input{flex:1;font:500 24px/1.2 var(--en);padding:12px 14px;border-width:2px}
+.fb{min-height:190px;padding-top:18px}.fb .en{font-size:clamp(30px,8vw,44px);font-weight:700;line-height:1.15}
+.mk{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:6px}.mk *{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.set{display:grid;gap:18px;max-width:640px}.set>div{display:grid;gap:8px}.set label,.lb{font-weight:650}
+.sel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.sel select{width:100%;font-size:18px;font-weight:650}
+.paper{list-style:none;margin:20px 0 110px;padding:0;border-top:2px solid var(--ink)}
+.paper li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 6px;padding:12px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.paper .n{font-weight:750;font-size:18px;font-variant-numeric:tabular-nums}.paper .l{grid-column:2/4;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.hb{align-self:start;margin-top:-9px;padding:4px 0 4px 10px;font-size:14px;font-weight:600;color:var(--link)}.hb:disabled{color:var(--dim);cursor:default}
+.paper .f{font:700 21px var(--en);color:var(--link);white-space:nowrap}
+.paper input{flex:1 1 130px;border:0;border-bottom:1.5px solid var(--dim);border-radius:0;font:500 20px var(--en);padding:4px 2px;background:none}
+
+@media(min-width:900px){.paper{columns:2;column-gap:48px}}
+.dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--ink);z-index:6;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.score{font-size:clamp(72px,20vw,132px);font-weight:800;line-height:.95;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.score small{font-size:.3em;letter-spacing:0;font-weight:650}
+.res{background:var(--c);color:#fff;padding-block:30px}.res .b{background:#fff;color:#17181b}.res .b.o{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff9}
+.log{list-style:none;margin:12px 0 0;padding:0;border-top:2px solid var(--ink)}.log button{display:grid;grid-template-columns:minmax(0,1fr) 110px 60px;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}.log b{font-size:22px;text-align:right}.log .m{height:10px;background:var(--soft)}.log .m i{display:block;height:100%;background:var(--c)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500!important}.ck input{width:22px;height:22px;accent-color:var(--c)}
+.empty{padding:40px 0;max-width:46ch}
+</style>
+<main id="m"><p class="w sec" id="ld">단어장을 여는 중입니다…</p></main>
+<nav aria-label="메뉴"><div class="w" id="nav"><a href="#home">DAY</a><a href="#exam">모의시험</a><a href="#wrong">복습</a><a href="#words">찾기</a><a href="#log">기록·설정</a></div></nav>
+<script>
+{
+const $=s=>document.querySelector(s),M=$('#m'),R=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BN={E:'어원편 고등',S:'수능 필수'},FILE={E:'words-etym.json',S:'words-csat.json'};
+const APX=['접사 혼동 어휘 1','접사 혼동 어휘 2','접사 혼동 어휘 3','-ly, -s 혼동 어휘','철자 혼동 어휘 1','철자 혼동 어휘 2','철자 혼동 어휘 3'];
+const dn=d=>d>60?'부록 · '+APX[d-61]:'DAY '+String(d).padStart(2,'0');
+const today=()=>{const t=new Date();return Math.floor((t-t.getTimezoneOffset()*6e4)/864e5)};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const GAP=[0,1,3,7,14,30];
+
+/* ---------- 저장 ---------- */
+const KEY='nvoca.v1';
+let D={book:'E',last:{E:1,S:1},opt:{short:false,len:false,say:false,type:'all'},ex:{from:1,to:10,n:60,min:0},p:{E:{},S:{}},logs:[],reset:{E:0,S:0},exam:null};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)D={...D,...s,opt:{...D.opt,...s.opt},ex:{...D.ex,...s.ex}}}catch(e){}
+let st=0;const flush=()=>{clearTimeout(st);st=0;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const save=()=>{st=st||setTimeout(flush,400)};
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();push()}});
+
+/* ---------- 단어 ---------- */
+// 단어 w: [day, 번호, 파생어?, 영어, 뜻, 간단 뜻]   진도 p[id]: [단계, 복습일, 시도, 오답, 수정시각, 별표]
+const W={E:[],S:[]},IX={E:{},S:{}},SYN={E:{},S:{}};
+const id=w=>w[0]+'-'+w[1],ws=()=>W[D.book],get=(i,b=D.book)=>IX[b][i];
+const mean=w=>D.opt.short?w[5]:w[4],st0=(i,b=D.book)=>D.p[b][i]||[0,0,0,0,0,0];
+const base=w=>w[3].replace(/\(.*\)/,''),alt=w=>(w[3].match(/\((.*)\)/)||[])[1];
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+const typ=w=>D.opt.type==='all'||D.book==='S'||(D.opt.type==='main'?!w[2]:!!w[2]);
+const dayW=d=>ws().filter(w=>w[0]===d&&typ(w));
+async function load(b){if(W[b].length)return;const r=await fetch(FILE[b]);if(!r.ok)throw Error(r.status);W[b]=await r.json();for(const w of W[b]){IX[b][id(w)]=w;for(const m of new Set([w[4],w[5]]))(SYN[b][base(w)[0].toLowerCase()+m]??=[]).push(w)}}
+const cands=(w,b)=>{const o=[];for(const x of new Set([w,...(SYN[b][base(w)[0].toLowerCase()+w[4]]||[]),...(SYN[b][base(w)[0].toLowerCase()+w[5]]||[])])){o.push(norm(base(x)));if(alt(x))o.push(norm(alt(x)));if(/\bB\b/.test(x[3]))o.push(norm(x[3].replace(/\b[AB]\b/g,'')))}return o};
+/* 한글 자판으로 친 글자를 영문 자판 글자로 되돌린다 */
+const CH='r R s e E f a q Q t T d w W c z x v g'.split(' '),JU='k o i O j p u P h hk ho hl y n nj np nl b m ml l'.split(' '),JO=' r R rt s sw sg e f fr fa fq ft fx fv fg a q qt t T d w c z x v g'.split(' '),CJ='r R rt s sw sg e E f fr fa fq ft fx fv fg a q Q qt t T d w W c z x v g'.split(' ').concat(JU);
+const q2=s=>s.normalize('NFC').replace(/[\u3131-\u3163\uac00-\ud7a3]/g,c=>{let n=c.charCodeAt(0);if(n<0xac00)return CJ[n-0x3131];n-=0xac00;return CH[n/588|0]+JU[(n%588)/28|0]+JO[n%28]}).toLowerCase();
+const right=(w,v,b=D.book,k=0)=>{const n=norm(q2(v));if(!n)return false;const f=norm(w[3])[0],a=norm(base(w));return cands(w,b).some(c=>c===n||c===f+n)||(k>0&&!base(w).includes(' ')&&a===a.slice(0,k+1)+n)};
+const full=(w,k)=>base(w).split(' ').every(t=>/^[AB]$/.test(t)||norm(t).length<=k+1);
+const near=(w,v)=>{const a=norm(base(w));let n=norm(q2(v));if(n&&n[0]!==a[0])n=a[0]+n;if(a.length<4||!n)return false;let p=[...Array(n.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=n.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==n[j-1]));p=c}return p[n.length]===1};
+// 첫 글자 힌트: 숙어는 단어마다 첫 글자, k글자까지 추가 공개
+const hint=(w,k=0)=>base(w).split(' ').map((t,i)=>{if(/^[AB]$/.test(t))return t;const l=D.opt.len;let s='',c=0;for(const ch of t){if(!/[a-z]/i.test(ch)){s+=ch;continue}if(c===0||(k>0&&c<=k)){s+=ch;c++}else{if(l)s+=' _';c++}}return s+(l||norm(t).length<=1+k?'':'…')}).join(D.opt.len?'\u2003':' ');
+
+/* ---------- 진도 ---------- */
+function mark(i,ok,b=D.book){const s=[...st0(i,b)],t=today();if(ok){if(!s[2]||s[1]<=t||s[0]===0){s[0]=Math.min(5,s[0]+1);s[1]=t+GAP[s[0]]}}else{s[0]=0;s[1]=t;s[3]++}s[2]++;s[4]=Date.now();put(i,s,b)}
+function put(i,s,b=D.book){D.p[b][i]=s;dirty.add(b+i.split('-')[0]);save();later()}
+const star=i=>{const s=[...st0(i)];s[5]=s[5]?0:1;s[4]=Date.now();put(i,s)};
+const due=()=>ws().filter(w=>{const s=st0(id(w));return s[2]&&s[1]<=today()}),wrongs=()=>ws().filter(w=>{const s=st0(id(w));return s[2]&&!s[0]}),stars=()=>ws().filter(w=>st0(id(w))[5]);
+
+/* ---------- 기기 간 동기화(claude.ai 로그인 시) ---------- */
+const dirty=new Set();let col=null,rdy=false,pt=0,busy=false,sync='이 브라우저에 저장됩니다.';
+const later=()=>{if(rdy){clearTimeout(pt);pt=setTimeout(push,3000)}};
+const shard=k=>{const b=k[0],d=k.slice(1)+'-',o={};for(const i in D.p[b])if(i.startsWith(d))o[i]=D.p[b][i];return{w:o}};
+const body=k=>k==='meta'?{reset:D.reset}:k==='logs'?{logs:D.logs}:shard(k);
+async function push(){if(!rdy||busy||!col)return;clearTimeout(pt);busy=true;try{for(const k of [...dirty]){dirty.delete(k);try{await col.doc(k).set(JSON.parse(JSON.stringify(body(k))))}catch(e){dirty.add(k);if(e&&e.code==='unavailable'){pt=setTimeout(push,15000)}else{rdy=false;setSync('동기화가 멈췄습니다. 이 브라우저에는 계속 저장됩니다.')}break}}}finally{busy=false}}
+const setSync=s=>{sync=s;const e=$('#sync');if(e)e.textContent=s};
+const prune=()=>{for(const b of 'ES')for(const i in D.p[b])if(D.p[b][i][4]<D.reset[b])delete D.p[b][i];D.logs=D.logs.filter(l=>l.t>=D.reset[l.b])};
+function merge(docs){let ch=false;const seen={};
+ for(const s of docs)if(s.id==='meta'){const r=(s.data()||{}).reset||{};for(const b of 'ES')if((r[b]||0)>D.reset[b]){D.reset[b]=r[b];ch=true}}
+ for(const s of docs){const v=s.data()||{};
+  if(s.id==='logs'){const m=new Map(D.logs.map(l=>[l.t,l]));for(const l of v.logs||[])if(!m.has(l.t)){m.set(l.t,l);ch=true}D.logs=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,100)}
+  else if(/^[ES]\d+$/.test(s.id)){const b=s.id[0];for(const i in v.w||{}){seen[b+i]=v.w[i][4];if(v.w[i][4]>st0(i,b)[4]){D.p[b][i]=[...v.w[i]];ch=true}}}}
+ prune();if(ch)save();return[ch,seen]}
+async function start(){if(!window.claude?.use)return;try{const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const uid=db&&u&&await u.id();if(!uid)return;col=db.collection('data/users/'+uid);
+ col.onSnapshot(q=>{const[ch,seen]=merge(q.docs);if(!q.metadata.fromCache&&!rdy){rdy=true;setSync('같은 Claude 계정으로 열면 다른 기기에서도 기록이 이어집니다.');
+   for(const b of 'ES')for(const i in D.p[b])if(D.p[b][i][4]>(seen[b+i]||0))dirty.add(b+i.split('-')[0]);
+   const L=q.docs.find(s=>s.id==='logs');if(D.logs.length>((L&&L.data().logs)||[]).length)dirty.add('logs');if(D.reset.E||D.reset.S)dirty.add('meta');push()}
+  if(ch&&!Q&&!R.classList.contains('focus')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))draw()},()=>{rdy=false;setSync('동기화가 멈췄습니다. 이 브라우저에는 계속 저장됩니다.')})}catch(e){}}
+
+/* ---------- 발음 ---------- */
+const TTS='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
+function say(t){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*\)/,'').replace(/\b[AB]\b/g,'…'));u.lang='en-US';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- 화면 ---------- */
+let Q=null,res=null,cov='',words={q:'',n:80},tick=0,msg='';
+const IS='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L12 17l-5.6 3.2 1.3-6.3L3 9.6l6.3-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',IV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg>';
+const MO='<svg class="mk" viewBox="0 0 30 30" role="img" aria-label="정답"><circle cx="15" cy="15" r="11"/></svg>',MX='<svg class="mk" viewBox="0 0 30 30" role="img" aria-label="오답"><path d="M24 4L6 26"/></svg>';
+const seg=(a,cur,o)=>`<div class="seg" role="group">${o.map(([v,t])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
+const typeSeg=()=>D.book==='E'?seg('type',D.opt.type,[['all','전체'],['main','표제어'],['sub','파생어']]):'';
+const mask=w=>w[3].split(' ').map(t=>/^[AB]$/.test(t)?t:esc(t[0])+(t.length>1?`<span class="hide">${esc(t.slice(1))}</span>`:'')).join(' ');
+const item=(w,o={})=>{const i=id(w),s=st0(i);return`<li class="${w[2]?'p':''}"><span class="n">${o.day?'D'+w[0]:w[1]}</span><span class="en${cov==='en'?' mask':''}" ${cov==='en'?'data-a="peek"':''} lang="en">${cov==='en'?mask(w):esc(w[3])}${w[2]?' <span class="tag">파생</span>':''}</span><span class="ko${cov==='ko'?' hide':''}" ${cov==='ko'?'data-a="peek"':''}>${esc(mean(w))}${o.x?`<br><span class="dim sm">${o.x(w)}</span>`:''}</span><span class="ic">${TTS?`<button class="ib" data-a="say" data-v="${i}" aria-label="${esc(w[3])} 발음 듣기">${IV}</button>`:''}<button class="ib" data-a="star" data-v="${i}" aria-pressed="${!!s[5]}" aria-label="${esc(w[3])} 별표">${IS}</button></span></li>`};
+const list=(a,o)=>`<ul class="list">${a.map(w=>item(w,o)).join('')}</ul>`;
+const V={
+home(){const l=D.last[D.book],dw=dayW(l),k=dw.filter(w=>st0(id(w))[0]).length,du=due().length,c={},g={};
+ for(const w of ws())if(typ(w)){c[w[0]]=(c[w[0]]||0)+1;if(st0(id(w))[0])g[w[0]]=(g[w[0]]||0)+1}
+ const tile=d=>`<button data-a="day" data-v="${d}" class="${d===l?'now':''}" aria-label="${dn(d)}, ${c[d]||0}개 중 ${g[d]||0}개 맞힘"><i style="height:${c[d]?(g[d]||0)/c[d]*100:0}%"></i><b>${d>60?APX[d-61]:d}</b><span>${g[d]||0}/${c[d]||0}</span></button>`;
+ return`<div class="w sec"><div class="go"><button data-a="day" data-v="${l}">이어서 하기<b>${dn(l)}</b>${k}/${dw.length} 맞힘</button><button data-a="due" ${du?'':'disabled'}>오늘 복습<b>${du}</b>단어</button><button data-a="nav" data-v="exam">랜덤 모의시험<b>${D.ex.n}</b>문제</button></div>
+ <div class="row sp" style="margin-top:28px"><h2>DAY 고르기</h2>${typeSeg()}</div><div class="days">${Array.from({length:60},(_,i)=>tile(i+1)).join('')}</div>
+ ${D.book==='E'?`<h2 style="margin-top:30px">부록 혼동 어휘</h2><div class="days apx">${APX.map((_,i)=>tile(61+i)).join('')}</div>`:''}</div>`},
+day(d){const a=dayW(d),n=a.filter(w=>!st0(id(w))[0]),mx=D.book==='E'?67:60;
+ return`<div class="w sec"><div class="row sp"><h2 style="font-size:32px">${dn(d)}</h2><div class="row"><button class="b o" data-a="day" data-v="${d-1}" ${d<2?'disabled':''} aria-label="이전 DAY">이전</button><button class="b o" data-a="day" data-v="${d+1}" ${d>=mx?'disabled':''} aria-label="다음 DAY">다음</button></div></div>
+ <div class="row" style="margin:14px 0"><button class="b" data-a="quiz" data-v="all" ${a.length?'':'disabled'}>전체 퀴즈 ${a.length}</button>${n.length&&n.length<a.length?`<button class="b o" data-a="quiz" data-v="new">아직 못 맞힌 것만 ${n.length}</button>`:''}</div>
+ <div class="row sp" style="margin-bottom:12px">${seg('cov',cov,[['','모두 보기'],['en','영어 가리기'],['ko','뜻 가리기']])}${typeSeg()}</div>${list(a)}</div>`},
+exam(){const e=D.ex,mx=D.book==='E'?67:60,pool=ws().filter(w=>typ(w)&&w[0]>=e.from&&w[0]<=e.to),u=new Set(pool.map(w=>w[3])).size,op=c=>Array.from({length:mx},(_,i)=>`<option value="${i+1}" ${i+1===c?'selected':''}>${dn(i+1)}</option>`).join('');
+ return`<div class="w sec"><h2 style="font-size:30px">모의시험</h2><p class="dim" style="margin:4px 0 20px">${BN[D.book]}에서 고른 범위의 단어가 무작위로 나옵니다. 채점은 제출한 뒤 한꺼번에 합니다.</p>
+ ${D.exam?`<div class="row" style="background:var(--tint);padding:14px 16px;border-radius:8px;margin-bottom:22px"><span style="flex:1">${BN[D.exam.b]} ${dn(D.exam.from)}~${dn(D.exam.to)} 시험이 진행 중입니다.</span><button class="b" data-a="resume">이어서 풀기</button><button class="b o" data-a="drop">버리기</button></div>`:''}
+ <div class="set"><div><span class="lb">DAY 범위</span><div class="sel"><select id="ef" aria-label="시작 DAY">${op(e.from)}</select><span>부터</span><select id="et" aria-label="끝 DAY">${op(e.to)}</select></div><div class="row">${[[1,10],[11,20],[21,30],[31,40],[41,50],[51,60],[1,60]].map(([a,b])=>`<button class="b o sm" style="padding:6px 12px" data-a="rng" data-v="${a}-${b}">${a}~${b}</button>`).join('')}</div></div>
+ ${D.book==='E'?`<div><span class="lb">단어 종류</span><div>${typeSeg()}</div></div>`:''}
+ <div><span class="lb">문제 수</span><div>${seg('en',String(e.n),[['20','20'],['40','40'],['60','60'],['100','100']])}</div></div>
+ <div><span class="lb">제한 시간</span><div>${seg('em',String(e.min),[['0','없음'],['10','10분'],['20','20분'],['30','30분']])}</div></div>
+ <div><button class="b" style="font-size:19px;min-height:56px" data-a="begin" ${u?'':'disabled'}>${Math.min(e.n,u)}문제 시험 시작</button><p class="dim sm">이 범위의 단어 ${u.toLocaleString()}개${u<e.n?', 문제 수보다 적어 전부 출제합니다':''}</p></div></div></div>`},
+wrong(){const w=wrongs().sort((a,b)=>st0(id(b))[3]-st0(id(a))[3]),s=stars(),d=due();const t=V.t||'w',a=t==='w'?w:t==='s'?s:d;
+ return`<div class="w sec"><h2 style="font-size:30px">복습</h2><div class="row sp" style="margin:14px 0">${seg('rt',t,[['w','오답 '+w.length],['s','별표 '+s.length],['d','오늘 복습 '+d.length]])}<button class="b" data-a="rq" ${a.length?'':'disabled'}>이 단어들로 퀴즈</button></div>
+ ${a.length?list(a.slice(0,300),{day:1,x:w=>`틀린 횟수 ${st0(id(w))[3]}`})+(a.length>300?`<p class="dim sm">앞의 300개만 표시했습니다. 퀴즈에는 모두 나옵니다.</p>`:''):`<p class="empty dim">${t==='w'?'지금 남은 오답이 없습니다. 퀴즈나 시험에서 틀린 단어가 여기 모이고, 다시 맞히면 빠집니다.':t==='s'?'단어 옆의 별을 누르면 여기에 모입니다.':'오늘 복습할 단어가 없습니다. 맞힌 단어는 1일, 3일, 7일, 14일, 30일 간격으로 다시 나옵니다.'}</p>`}</div>`},
+words(){return`<div class="w sec"><h2 style="font-size:30px">단어 찾기</h2><input type="search" id="sq" placeholder="영어 또는 한글 뜻" aria-label="단어 검색" autocapitalize="none" autocomplete="off" spellcheck="false" style="width:100%;margin:14px 0" value="${esc(words.q)}"><div id="sr">${found()}</div></div>`},
+log(){const o=D.opt,L=D.logs.filter(l=>l.b===D.book),a=ws(),k=a.filter(w=>st0(id(w))[0]).length,m=a.filter(w=>st0(id(w))[0]>=3).length;
+ const ck=(k,t)=>`<label class="ck"><input type="checkbox" id="o-${k}" data-o="${k}" ${o[k]?'checked':''}>${t}</label>`;
+ return`<div class="w sec"><h2 style="font-size:30px">${BN[D.book]} 기록</h2><p style="margin-top:6px">전체 ${a.length.toLocaleString()}개 중 <b>${k.toLocaleString()}개</b>를 맞혔고, 그중 <b>${m.toLocaleString()}개</b>는 간격을 두고 세 번 이상 맞혔습니다.</p>
+ <h2 style="margin-top:28px">모의시험 결과</h2>${L.length?`<ul class="log">${L.map(l=>{const p=Math.round(l.s/l.n*100),t=new Date(l.t);return`<li><button data-a="log" data-v="${l.t}"><span>${dn(l.from)}~${dn(l.to)}<br><span class="dim sm">${t.getMonth()+1}월 ${t.getDate()}일, ${l.n}문제, ${tm(l.sec)}</span></span><span class="m"><i style="width:${p}%"></i></span><b>${p}점</b></button></li>`}).join('')}</ul>`:'<p class="dim" style="padding:10px 0">아직 본 시험이 없습니다.</p>'}
+ <h2 style="margin-top:32px">설정</h2><div>${ck('len','힌트에 글자 수도 표시')}${TTS?ck('say','채점할 때 발음 듣기'):''}${ck('short','어원편 뜻을 간단하게 보기 (괄호 설명 생략)')}</div>
+ <h2 style="margin-top:32px">기록 옮기기</h2><p class="dim" id="sync">${sync}</p><textarea id="bk" rows="3" style="width:100%;margin:10px 0" aria-label="백업 코드" placeholder="다른 기기에서 복사한 백업 코드를 붙여넣으세요"></textarea><div class="row"><button class="b o" data-a="copy">백업 코드 복사</button><button class="b o" data-a="paste">붙여넣은 코드 불러오기</button><button class="b o" data-a="reset" style="color:var(--red)">${BN[D.book]} 기록 지우기</button></div><p id="msg" role="status" style="margin-top:8px">${esc(msg)}</p></div>`}
+};
+const tm=s=>`${Math.floor(s/60)}분 ${s%60}초`;
+function found(){const q=words.q.trim().toLowerCase(),a=ws().filter(w=>!q||w[3].toLowerCase().includes(q)||w[4].includes(q));if(q)a.sort((x,y)=>(y[3].toLowerCase().startsWith(q))-(x[3].toLowerCase().startsWith(q)));const c=cov;cov='';const h=`<p class="dim sm" style="margin-bottom:8px">${a.length.toLocaleString()}개</p>`+list(a.slice(0,words.n),{day:1})+(a.length>words.n?'<button class="b o" data-a="more" style="margin-top:14px">더 보기</button>':'');cov=c;return h}
+const route=()=>{const h=location.hash.slice(1),m=h.match(/^day-(\d+)$/);return m?['day',Math.min(D.book==='E'?67:60,Math.max(1,+m[1]))]:[V[h]&&h!=='day'&&h!=='t'?h:'home']};
+function chrome(f){R.dataset.book=D.book;R.classList.toggle('focus',f);for(const b of document.querySelectorAll('#books button'))b.setAttribute('aria-pressed',b.dataset.v===D.book);const r=route()[0];for(const a of document.querySelectorAll('#nav a')){const on=a.hash.slice(1)===(r==='day'?'home':r);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}}
+function draw(){clearInterval(tick);const[r,x]=route();chrome(false);if(r==='day'){D.last[D.book]=x;save()}M.innerHTML=V[r](x)}
+const go=h=>{Q=null;res=null;if(location.hash==='#'+h)draw();else location.hash=h;scrollTo(0,0)};
+
+/* ---------- 퀴즈 ---------- */
+function quiz(a,title){if(!a.length)return;Q={b:D.book,ids:shuf(a).map(id),n:a.length,i:0,ok:0,bad:[],ph:0,k:0,title};R.classList.add('focus');drawQ();scrollTo(0,0)}
+function drawQ(){chrome(true);if(Q.i>=Q.ids.length)return endQ();
+ M.innerHTML=`<div class="quiz"><div class="bar"><i id="qb"></i></div><div class="w row sp" style="width:100%;padding-block:6px"><span id="qn" class="sm"></span><button data-a="quit" class="sm">그만하기</button></div><form class="q" id="qf" autocomplete="off"><p class="mean" id="qm"></p><p class="hint" id="qh" lang="en"></p><div class="ans"><input type="text" id="qi" lang="en" aria-label="영어 단어 입력" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="b" id="qg">확인</button></div><div class="fb" id="qfb" aria-live="polite"></div></form></div>`;
+ const f=$('#qf'),i=$('#qi');f.onsubmit=e=>{e.preventDefault();Q.ph?next():check()};i.addEventListener('beforeinput',e=>{if(Q&&Q.ph&&e.cancelable&&e.inputType!=='insertLineBreak')e.preventDefault()});
+ f.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});ask()}
+const cur=()=>get(Q.ids[Q.i],Q.b);
+function ask(){const w=cur();Q.ph=0;Q.k=0;$('#qb').style.width=Math.min(100,(Q.ok+0)/Q.n*100)+'%';$('#qn').textContent=`${Q.title}   ${Math.min(Q.i+1,Q.n)}/${Q.n}${Q.i>=Q.n?' · 틀린 단어 다시':''}`;$('#qm').textContent=mean(w);$('#qh').textContent=hint(w);const i=$('#qi');i.value='';i.placeholder='이어서 또는 전체 입력';i.focus({preventScroll:true});$('#qg').textContent='확인';
+ $('#qfb').innerHTML='<div class="row"><button type="button" class="b o" data-a="hint">글자 더 보기</button><button type="button" class="b o" data-a="dunno">모르겠어요</button></div>'}
+function check(giveup){const w=cur(),i=$('#qi'),v=i.value;if(!giveup&&!v.trim())return;const c=!giveup&&right(w,v,Q.b,Q.k),ok=c&&!Q.k,wid=Q.ids[Q.i],first=Q.i<Q.n;Q.prev=[...st0(wid,Q.b)];Q.first=first;Q.ph=1;Q.was=ok;
+ if(first)mark(wid,ok,Q.b);else if(!ok)mark(wid,false,Q.b);
+ if(ok)Q.ok++;else{if(first)Q.bad.push(wid);Q.ids.push(wid)}
+ i.value=giveup?'':q2(v);const o=norm(q2(v)),same=c&&![norm(base(w)),norm(base(w)).slice(1)].includes(o)&&!alt(w)&&!/\bB\b/.test(w[3]);
+ $('#qfb').innerHTML=`<p>${c?MO:MX}${c?(Q.k?'맞았지만 글자를 더 봐서 다시 나옵니다':same?'이 답도 맞습니다. 책의 단어는':'정답'):giveup?'답을 확인하세요':near(w,v)?'철자 한 글자 차이입니다':'오답'}</p><p class="en" lang="en">${esc(w[3])}</p><div class="row" style="margin-top:10px">${TTS?`<button type="button" class="b o" data-a="say" data-v="${wid}">발음 듣기</button>`:''}<button type="button" class="b o" data-a="qstar">${st0(wid,Q.b)[5]?'별표 해제':'별표'}</button>${!ok&&!giveup&&!c?'<button type="button" class="b o" data-a="fix">맞은 걸로 처리</button>':''}</div>`;
+ $('#qg').textContent='다음';$('#qb').style.width=Q.ok/Q.n*100+'%';if(D.opt.say)say(w[3])}
+const next=()=>{Q.i++;Q.i>=Q.ids.length?endQ():ask()};
+function endQ(){const a=Q.bad.map(i=>get(i,Q.b)),n=Math.min(Q.i,Q.n),s=n-a.length,t=Q.title;Q=null;cov='';push();res={kind:'quiz',ids:a.map(id)};chrome(true);
+ M.innerHTML=`<div class="res"><div class="w"><p>${esc(t)} 퀴즈</p><p class="score">${s}<small> / ${n}</small></p><p style="margin:8px 0 18px">한 번에 맞힌 단어</p><div class="row"><button class="b" data-a="done">목록으로</button>${a.length?`<button class="b o" data-a="again">틀린 ${a.length}개 다시</button>`:''}</div></div></div><div class="w sec">${a.length?`<h2 style="margin-bottom:12px">틀린 단어</h2>${list(a,{day:1})}`:'<p>모두 한 번에 맞혔습니다.</p>'}</div>`;scrollTo(0,0)}
+
+/* ---------- 모의시험 ---------- */
+function begin(pool,from,to,n,min){const seen=new Set(),ids=[];for(const w of shuf(pool)){const k=norm(base(w));if(!seen.has(k)){seen.add(k);ids.push(id(w))}if(ids.length>=n)break}
+ D.exam={b:D.book,ids,ans:{},t:Date.now(),from,to,min};flush();paper()}
+function paper(){const x=D.exam;x.h??={};Q=null;res=null;D.book=x.b;chrome(true);
+ M.innerHTML=`<div class="w" style="padding-top:22px"><h2 style="font-size:28px">${BN[x.b]} 모의시험</h2><p class="dim">${dn(x.from)}~${dn(x.to)}, ${x.ids.length}문제. 첫 글자에 이어 쓰거나 단어 전체를 쓰세요. 힌트를 누를 때마다 한 글자씩 더 보이고, 힌트로 맞힌 단어는 정답이지만 복습에 남습니다.</p><ol class="paper">${x.ids.map((i,k)=>{const w=get(i,x.b);return`<li><span class="n">${k+1}</span><label for="p${k}">${esc(mean(w))}</label><button class="hb" data-a="xhint" data-v="${k}" aria-label="${k+1}번 힌트" ${full(w,x.h[k]||0)?'disabled':''}>힌트${x.h[k]?' '+x.h[k]:''}</button><span class="l"><span class="f" lang="en" id="f${k}">${esc(hint(w,x.h[k]||0))}</span><input type="text" id="p${k}" data-k="${k}" lang="en" aria-label="${k+1}번 답" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(x.ans[k]||'')}"></span></li>`}).join('')}</ol></div>
+ <div class="dock"><div class="w row sp"><span><b id="pc"></b> <span id="pt" class="dim" style="font-variant-numeric:tabular-nums"></span></span><span class="row"><button class="b o" data-a="pause">나가기</button><button class="b" data-a="submit" id="ps">제출</button></span></div></div>`;
+ const c=()=>{$('#pc').textContent=`${Object.values(x.ans).filter(v=>v.trim()).length}/${x.ids.length}`};c();
+ const P=$('.paper');P.addEventListener('pointerdown',e=>{if(e.target.closest('.hb'))e.preventDefault()});P.oninput=e=>{x.ans[e.target.dataset.k]=e.target.value;c();save();const s=$('#ps');s.textContent='제출';s.dataset.c=''};
+ P.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const n=$('#p'+(+e.target.dataset.k+1));n?n.focus():$('#ps').focus()}};
+ const t=()=>{const s=Math.floor((Date.now()-x.t)/1000),l=x.min*60-s,f=v=>`${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`;if(x.min&&l<=0)return grade();$('#pt').textContent=x.min?'남은 시간 '+f(l):f(s)};clearInterval(tick);tick=setInterval(t,1000);t();scrollTo(0,0)}
+function grade(){clearInterval(tick);const x=D.exam;if(!x)return;const bad=[],hi=[],H=x.h||{};x.ids.forEach((i,k)=>{const ok=right(get(i,x.b),x.ans[k]||'',x.b,H[k]||0);mark(i,ok&&!H[k],x.b);if(ok&&H[k])hi.push(i);if(!ok)bad.push([i,q2((x.ans[k]||'').trim())])});
+ let s=Math.floor((Date.now()-x.t)/1000);if(x.min)s=Math.min(s,x.min*60);const l={t:Date.now(),b:x.b,from:x.from,to:x.to,n:x.ids.length,s:x.ids.length-bad.length,sec:s,bad,hint:hi};D.logs=[l,...D.logs].slice(0,100);D.exam=null;dirty.add('logs');flush();push();result(l)}
+function result(l){const hs=(l.hint||[]).filter(i=>IX[l.b][i]);clearInterval(tick);Q=null;cov='';D.book=l.b;chrome(true);res={kind:'exam',ids:l.bad.map(b=>b[0]),l};const m=new Map(l.bad);
+ M.innerHTML=`<div class="res"><div class="w"><p>${BN[l.b]} 모의시험, ${dn(l.from)}~${dn(l.to)}</p><p class="score">${Math.round(l.s/l.n*100)}<small>점</small></p><p style="margin:8px 0 18px">${l.n}문제 중 ${l.s}개 정답${hs.length?`(힌트로 맞힌 ${hs.length}개 포함)`:''}, ${tm(l.sec)}</p><div class="row"><button class="b" data-a="done">나가기</button>${l.bad.length?`<button class="b o" data-a="again">틀린 ${l.bad.length}개 퀴즈</button>`:''}<button class="b o" data-a="reexam">같은 범위 새 시험</button></div></div></div><div class="w sec">${l.bad.length?`<h2 style="margin-bottom:12px">틀린 단어 ${l.bad.length}개</h2>${list(res.ids.map(i=>get(i,l.b)),{day:1,x:w=>{const v=m.get(id(w));return v?MX+'내 답: '+esc(v):MX+'빈칸'}})}`:'<p>전부 맞혔습니다.</p>'}${hs.length?`<h2 style="margin:32px 0 12px">힌트로 맞힌 단어 ${hs.length}개</h2>${list(hs.map(i=>get(i,l.b)),{day:1})}`:''}</div>`;scrollTo(0,0)}
+
+/* ---------- 조작 ---------- */
+const two=(b,t)=>{if(b.dataset.c)return true;b.dataset.c=1;b.textContent=t;return false};
+const A={
+book:async v=>{D.book=v;save();const[r,x]=route();if(r==='day'&&x>60&&v==='S')return go('home');draw()},
+nav:go,day:v=>{if(cov&&route()[0]!=='day')cov='';go('day-'+v)},due:()=>quiz(due(),'오늘 복습'),
+type:v=>{D.opt.type=v;save();draw()},cov:v=>{cov=v;draw()},peek:(v,b)=>b.classList.contains('mask')?b.classList.toggle('open'):b.classList.toggle('hide'),
+quiz:v=>{const d=route()[1],a=dayW(d);quiz(v==='new'?a.filter(w=>!st0(id(w))[0]):a,dn(d))},
+rt:v=>{V.t=v;draw()},rq:()=>{const t=V.t||'w';quiz(t==='w'?wrongs():t==='s'?stars():due(),t==='w'?'오답':t==='s'?'별표':'오늘 복습')},
+say:v=>say((get(v,Q?Q.b:D.book))[3]),star:(v,b)=>{star(v);b.setAttribute('aria-pressed',!!st0(v)[5])},
+qstar:(v,b)=>{const i=Q.ids[Q.i];star(i);b.textContent=st0(i)[5]?'별표 해제':'별표'},
+hint:()=>{Q.k++;$('#qh').textContent=hint(cur(),Q.k);$('#qi').focus()},dunno:()=>check(true),
+fix:()=>{const i=Q.ids[Q.i];Q.ids.pop();if(Q.first)Q.bad.pop();const s=st0(i,Q.b)[5];Q.prev[5]=s;put(i,Q.prev,Q.b);if(Q.first)mark(i,true,Q.b);Q.ok++;next()},
+quit:()=>{if(Q.i+(Q.ph?1:0)>0){if(Q.ph)Q.i++;endQ()}else A.done()},
+done:()=>{Q=null;res=null;draw();scrollTo(0,0)},again:()=>{const a=res.ids.map(i=>get(i));quiz(a,'틀린 단어')},
+reexam:()=>{const l=res.l,p=ws().filter(w=>typ(w)&&w[0]>=l.from&&w[0]<=l.to);begin(p,l.from,l.to,D.ex.n,D.ex.min)},
+rng:v=>{[D.ex.from,D.ex.to]=v.split('-').map(Number);save();draw()},en:v=>{D.ex.n=+v;save();draw()},em:v=>{D.ex.min=+v;save();draw()},
+begin:(v,b)=>{if(D.exam&&!two(b,'진행 중인 시험을 버리고 시작'))return;const e=D.ex;begin(ws().filter(w=>typ(w)&&w[0]>=e.from&&w[0]<=e.to),e.from,e.to,e.n,e.min)},
+resume:()=>paper(),drop:(v,b)=>{if(two(b,'정말 버리기')){D.exam=null;flush();draw()}},pause:()=>{flush();go('exam')},
+xhint:(v,b)=>{const x=D.exam,w=get(x.ids[v],x.b),k=x.h[v]=(x.h[v]||0)+1;save();$('#f'+v).textContent=hint(w,k);b.textContent='힌트 '+k;b.disabled=full(w,k);$('#p'+v).focus({preventScroll:true})},
+submit:(v,b)=>{const x=D.exam,e=x.ids.length-Object.values(x.ans).filter(v=>v.trim()).length;if(e&&!two(b,`빈칸 ${e}개, 그래도 제출`))return;grade()},
+log:v=>result(D.logs.find(l=>l.t==v)),more:()=>{words.n+=200;$('#sr').innerHTML=found()},
+copy:async()=>{const s=JSON.stringify({p:D.p,logs:D.logs,reset:D.reset}),t=$('#bk');t.value=s;try{await navigator.clipboard.writeText(s);note('백업 코드를 복사했습니다.')}catch(e){t.select();note('위 칸의 코드를 직접 복사하세요.')}},
+paste:()=>{try{const o=JSON.parse($('#bk').value);if(!o.p)throw 0;let n=0;for(const b of 'ES'){for(const i in o.p[b]||{}){const s=o.p[b][i];if(IX[b][i]&&Array.isArray(s)&&s.length===6&&s.every(Number.isFinite)&&s[4]>st0(i,b)[4]){D.p[b][i]=s;dirty.add(b+i.split('-')[0]);n++}}}
+ const h=new Set(D.logs.map(l=>l.t));for(const l of o.logs||[])if(!h.has(l.t)&&(l.b==='E'||l.b==='S')&&[l.t,l.from,l.to,l.n,l.s,l.sec].every(Number.isFinite)&&Array.isArray(l.bad)&&l.bad.every(b=>IX[l.b][b[0]]))D.logs.push(l);D.logs.sort((a,b)=>b.t-a.t);dirty.add('logs');flush();push();msg=`단어 기록 ${n}개를 불러왔습니다.`;draw();msg=''}catch(e){note('백업 코드가 아니거나 일부가 빠졌습니다. 전체를 다시 복사해 붙여넣으세요.')}},
+reset:(v,b)=>{if(!two(b,'한 번 더 누르면 모두 지웁니다'))return;const k=D.book;for(const i in D.p[k])dirty.add(k+i.split('-')[0]);D.reset[k]=Date.now();D.p[k]={};D.logs=D.logs.filter(l=>l.b!==k);if(D.exam&&D.exam.b===k)D.exam=null;dirty.add('meta').add('logs');flush();push();msg='기록을 지웠습니다.';draw();msg=''}
+};
+const note=s=>{$('#msg').textContent=s};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.o){D.opt[t.dataset.o]=t.checked;save()}if(t.id==='ef'||t.id==='et'){const f=+$('#ef').value,g=+$('#et').value;D.ex.from=Math.min(f,g);D.ex.to=Math.max(f,g);save();draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='sq'){words={q:e.target.value,n:80};$('#sr').innerHTML=found()}});
+addEventListener('hashchange',()=>{if(Q)push();Q=null;res=null;draw();scrollTo(0,0)});
+window.claude?.hot?.snapshot(()=>{flush();return{Q,words,paper:!!$('.paper')}});
+async function boot(d){try{await Promise.all([load('E'),load('S')])}catch(e){$('#ld').textContent='단어 파일을 불러오지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로고침하세요.';return}
+ if(d&&d.words)words=d.words;if(d&&d.Q){Q=d.Q;if(Q.ph)Q.i++;drawQ()}else if(d&&d.paper&&D.exam)paper();else draw();start()}
+if(window.claude?.hot?.ready)claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
